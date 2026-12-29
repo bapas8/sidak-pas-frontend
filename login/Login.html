@@ -1,1 +1,126 @@
-<!-- SIDAK PAS - LOGIN VIEW -->
+
+<div id="sidakLoginView">
+
+  <div class="sidakAurora sidakAuroraOne"></div>
+  <div class="sidakAurora sidakAuroraTwo"></div>
+  <div class="sidakAurora sidakAuroraThree"></div>
+
+  <div class="sidakLoginParticles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="sidakAmbient sidakAmbientOne"></div>
+  <div class="sidakAmbient sidakAmbientTwo"></div>
+
+  <div class="sidakLoginWrapper">
+
+    <section class="sidakLoginCard">
+
+      <div class="sidakLoginLogo">
+        <div class="sidakLogoIcon">
+          <span class="material-icons">admin_panel_settings</span>
+        </div>
+      </div>
+
+      <div class="sidakLoginBrand">
+        <div class="sidakLoginBrandTitle">SIDAK PAS</div>
+        <div class="sidakLoginBrandSubtitle">
+          SISTEM INFORMASI DATA KLIEN PEMASYARAKATAN
+        </div>
+      </div>
+
+      <div class="sidakLoginDivider">
+        <span></span>
+        <i class="material-icons">verified_user</i>
+        <span></span>
+      </div>
+
+      <div class="sidakLoginHeading">
+        <h1>Selamat Datang</h1>
+        <p>Silakan masuk untuk melanjutkan</p>
+      </div>
+
+      <form id="sidakLoginForm" autocomplete="on">
+
+        <div class="sidakLoginField">
+          <label for="sidakLoginNip">NIP</label>
+
+          <div class="sidakInputWrapper">
+            <span class="material-icons">badge</span>
+            <input
+              type="text"
+              id="sidakLoginNip"
+              name="nip"
+              placeholder="Masukkan NIP Anda"
+              autocomplete="username"
+              inputmode="numeric"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="sidakLoginField">
+          <label for="sidakLoginPassword">Password</label>
+
+          <div class="sidakInputWrapper">
+            <span class="material-icons">lock</span>
+
+            <input
+              type="password"
+              id="sidakLoginPassword"
+              name="password"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              id="sidakTogglePassword"
+              class="sidakTogglePassword"
+              aria-label="Tampilkan password"
+            >
+              <span class="material-icons">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="sidakLoginMessage"
+          class="sidakLoginMessage"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <button
+          type="submit"
+          id="sidakLoginButton"
+          class="sidakLoginButton"
+        >
+          <span class="sidakLoginButtonText">MASUK</span>
+          <span class="material-icons">login</span>
+        </button>
+
+      </form>
+
+      <div class="sidakLoginSecurity">
+        <span class="material-icons">shield</span>
+        Akses terbatas untuk pengguna terdaftar
+      </div>
+
+    </section>
+
+    <footer class="sidakLoginFooter">
+      <div>MONITORING PEMBIMBINGAN KLIEN</div>
+      <div>BALAI PEMASYARAKATAN KELAS I TANJUNGPINANG</div>
+      <div class="sidakLoginCopyright">
+        © 2026 SIDAK PAS
+      </div>
+    </footer>
+
+  </div>
+</div>
+
