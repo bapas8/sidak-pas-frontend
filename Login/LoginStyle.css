@@ -1,1 +1,756 @@
 
+:root {
+  --sidak-blue: #0878d1;
+  --sidak-cyan: #00e5ff;
+  --sidak-dark: #06172d;
+  --sidak-glass: rgba(12, 38, 66, .62);
+  --sidak-white: #f5fbff;
+}
+
+/* ==========================================================
+   LOGIN BACKGROUND
+========================================================== */
+
+#sidakLoginView {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  min-height: 100vh;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+  box-sizing: border-box;
+  isolation: isolate;
+  font-family: "Poppins", sans-serif;
+  color: var(--sidak-white);
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(0, 150, 255, .24), transparent 42%),
+    radial-gradient(ellipse at 85% 80%, rgba(0, 225, 255, .16), transparent 42%),
+    linear-gradient(135deg, #031020 0%, #082744 48%, #041326 100%);
+}
+
+#sidakLoginView *,
+#sidakLoginView *::before,
+#sidakLoginView *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   AURORA LIGHT
+========================================================== */
+
+.sidakAurora {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  filter: blur(65px);
+  opacity: .42;
+  border-radius: 50%;
+  animation: sidakAuroraMove 14s ease-in-out infinite alternate;
+}
+
+.sidakAuroraOne {
+  width: 480px;
+  height: 260px;
+  top: 5%;
+  left: -100px;
+  background: #0878ff;
+}
+
+.sidakAuroraTwo {
+  width: 420px;
+  height: 300px;
+  right: -90px;
+  bottom: 5%;
+  background: #00d5ed;
+  animation-delay: -5s;
+}
+
+.sidakAuroraThree {
+  width: 300px;
+  height: 220px;
+  left: 45%;
+  top: 45%;
+  background: #1768b5;
+  animation-delay: -8s;
+}
+
+@keyframes sidakAuroraMove {
+  from {
+    transform: translate3d(-20px, -15px, 0) scale(.9);
+  }
+  to {
+    transform: translate3d(35px, 25px, 0) scale(1.12);
+  }
+}
+
+/* ==========================================================
+   PARTICLES
+========================================================== */
+
+.sidakLoginParticles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sidakLoginParticles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a8efff;
+  box-shadow: 0 0 12px 3px rgba(0, 213, 255, .5);
+  opacity: .65;
+  animation: sidakParticleFloat 12s linear infinite;
+}
+
+.sidakLoginParticles span:nth-child(1) { left: 8%; top: 80%; }
+.sidakLoginParticles span:nth-child(2) { left: 17%; top: 25%; animation-delay: -3s; }
+.sidakLoginParticles span:nth-child(3) { left: 25%; top: 65%; animation-delay: -6s; }
+.sidakLoginParticles span:nth-child(4) { left: 34%; top: 15%; animation-delay: -2s; }
+.sidakLoginParticles span:nth-child(5) { left: 43%; top: 75%; animation-delay: -8s; }
+.sidakLoginParticles span:nth-child(6) { left: 51%; top: 30%; animation-delay: -4s; }
+.sidakLoginParticles span:nth-child(7) { left: 60%; top: 85%; animation-delay: -7s; }
+.sidakLoginParticles span:nth-child(8) { left: 68%; top: 20%; animation-delay: -5s; }
+.sidakLoginParticles span:nth-child(9) { left: 76%; top: 62%; animation-delay: -9s; }
+.sidakLoginParticles span:nth-child(10) { left: 84%; top: 35%; animation-delay: -1s; }
+.sidakLoginParticles span:nth-child(11) { left: 92%; top: 75%; animation-delay: -6s; }
+.sidakLoginParticles span:nth-child(12) { left: 12%; top: 48%; animation-delay: -4s; }
+.sidakLoginParticles span:nth-child(13) { left: 38%; top: 90%; animation-delay: -2s; }
+.sidakLoginParticles span:nth-child(14) { left: 72%; top: 8%; animation-delay: -8s; }
+.sidakLoginParticles span:nth-child(15) { left: 88%; top: 12%; animation-delay: -3s; }
+.sidakLoginParticles span:nth-child(16) { left: 55%; top: 55%; animation-delay: -7s; }
+
+@keyframes sidakParticleFloat {
+  0% { transform: translateY(30px); opacity: 0; }
+  20% { opacity: .7; }
+  80% { opacity: .7; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* ==========================================================
+   AMBIENT ORBS
+========================================================== */
+
+.sidakAmbient {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: .2;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sidakAmbientOne {
+  left: 12%;
+  bottom: 10%;
+  background: #00bfff;
+}
+
+.sidakAmbientTwo {
+  right: 12%;
+  top: 10%;
+  background: #1677ff;
+}
+
+/* ==========================================================
+   LOGIN WRAPPER
+========================================================== */
+
+.sidakLoginWrapper {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 2;
+  margin: auto;
+}
+
+.sidakLoginCard {
+  position: relative;
+  width: 100%;
+  padding: 34px 36px 27px;
+  border: 1px solid rgba(179, 231, 255, .28);
+  border-radius: 25px;
+  background:
+    linear-gradient(145deg,
+      rgba(255,255,255,.13),
+      rgba(255,255,255,.035) 48%,
+      rgba(0,130,220,.10)
+    ),
+    var(--sidak-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, .38),
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 -1px 0 rgba(0, 220, 255, .12),
+    0 0 35px rgba(0, 160, 255, .10);
+}
+
+/* ==========================================================
+   LOGO AND BRAND
+========================================================== */
+
+.sidakLoginLogo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 13px;
+}
+
+.sidakLogoIcon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 23px;
+  color: #dffaff;
+  border: 1px solid rgba(158, 237, 255, .55);
+  background: linear-gradient(145deg, rgba(0, 194, 255, .3), rgba(16, 74, 135, .45));
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .25),
+    inset 0 2px 5px rgba(255, 255, 255, .25),
+    0 0 25px rgba(0, 210, 255, .22);
+}
+
+.sidakLogoIcon .material-icons {
+  font-size: 43px;
+}
+
+.sidakLoginBrand {
+  text-align: center;
+}
+
+.sidakLoginBrandTitle {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(0, 210, 255, .35);
+}
+
+.sidakLoginBrandSubtitle {
+  margin-top: 5px;
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: 1.25px;
+  font-weight: 500;
+  color: #a8d9f5;
+}
+
+/* ==========================================================
+   DIVIDER AND HEADING
+========================================================== */
+
+.sidakLoginDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 23px 0 19px;
+  color: #7cecff;
+}
+
+.sidakLoginDivider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(102, 220, 255, .55), transparent);
+}
+
+.sidakLoginDivider i {
+  font-size: 17px;
+}
+
+.sidakLoginHeading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.sidakLoginHeading h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -.4px;
+}
+
+.sidakLoginHeading p {
+  margin: 7px 0 0;
+  color: #b5d1e6;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ==========================================================
+   FORM
+========================================================== */
+
+.sidakLoginField {
+  margin-bottom: 17px;
+}
+
+.sidakLoginField label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #d9f3ff;
+}
+
+.sidakInputWrapper {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  border: 1px solid rgba(164, 220, 248, .23);
+  border-radius: 11px;
+  background: rgba(2, 17, 36, .48);
+  transition: .25s ease;
+}
+
+.sidakInputWrapper:focus-within {
+  border-color: rgba(0, 218, 255, .85);
+  background: rgba(4, 30, 55, .72);
+  box-shadow: 0 0 0 3px rgba(0, 197, 255, .10), 0 0 18px rgba(0, 197, 255, .12);
+}
+
+.sidakInputWrapper > .material-icons {
+  font-size: 19px;
+  color: #71cce9;
+}
+
+.sidakInputWrapper input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #ffffff;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.sidakInputWrapper input::placeholder {
+  color: #7f9db5;
+}
+
+.sidakTogglePassword {
+  width: 30px;
+  height: 34px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #8dcde5;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sidakTogglePassword .material-icons {
+  font-size: 19px;
+}
+
+/* ==========================================================
+   MESSAGE
+========================================================== */
+
+.sidakLoginMessage {
+  display: none;
+  padding: 10px 12px;
+  margin: 5px 0 15px;
+  border-radius: 9px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.sidakLoginMessage.show {
+  display: block;
+}
+
+.sidakLoginMessage.error {
+  color: #ffdce2;
+  border: 1px solid rgba(255, 91, 120, .35);
+  background: rgba(190, 35, 66, .17);
+}
+
+.sidakLoginMessage.success {
+  color: #d5fff0;
+  border: 1px solid rgba(65, 230, 174, .35);
+  background: rgba(22, 160, 112, .16);
+}
+
+/* ==========================================================
+   LOGIN BUTTON
+========================================================== */
+
+.sidakLoginButton {
+  width: 100%;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  border: 1px solid rgba(172, 245, 255, .48);
+  border-radius: 11px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #0877d4, #00a9d7 55%, #0876c7);
+  box-shadow: 0 9px 24px rgba(0, 139, 213, .27), inset 0 1px 0 rgba(255,255,255,.3);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.sidakLoginButton:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 13px 28px rgba(0, 174, 235, .34);
+}
+
+.sidakLoginButton:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+.sidakLoginButton .material-icons {
+  font-size: 18px;
+}
+
+/* ==========================================================
+   SECURITY AND FOOTER
+========================================================== */
+
+.sidakLoginSecurity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+  color: #a8c9df;
+  font-size: 9px;
+}
+
+.sidakLoginSecurity .material-icons {
+  color: #63d9ed;
+  font-size: 15px;
+}
+
+.sidakLoginFooter {
+  margin-top: 19px;
+  text-align: center;
+  color: rgba(208, 235, 250, .78);
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: .7px;
+}
+
+.sidakLoginCopyright {
+  margin-top: 5px;
+  color: rgba(159, 207, 231, .62);
+  font-size: 8px;
+}
+
+/* ==========================================================
+   USER BAR
+========================================================== */
+
+#sidakUserBar {
+  min-height: 65px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 9px 22px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #071d36, #0b4168);
+  border-bottom: 1px solid rgba(105, 208, 255, .25);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .18);
+  font-family: "Poppins", sans-serif;
+}
+
+.sidakUserInfo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.sidakUserAvatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #a9edff;
+  background: rgba(0, 190, 255, .13);
+  border: 1px solid rgba(130, 226, 255, .3);
+}
+
+.sidakUserAvatar .material-icons {
+  font-size: 28px;
+}
+
+.sidakUserIdentity {
+  min-width: 0;
+}
+
+#sidakUserName {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#sidakUserRole {
+  margin-top: 2px;
+  font-size: 9px;
+  color: #91d8f4;
+}
+
+.sidakUserActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidakUserActions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid rgba(159, 222, 248, .25);
+  border-radius: 8px;
+  color: #e9faff;
+  background: rgba(255, 255, 255, .07);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.sidakUserActions button:hover {
+  background: rgba(0, 185, 235, .2);
+}
+
+.sidakUserActions .material-icons {
+  font-size: 16px;
+}
+
+/* ==========================================================
+   PASSWORD MODAL
+========================================================== */
+
+.sidakModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 9, 22, .75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: "Poppins", sans-serif;
+}
+
+.sidakModal.show {
+  display: flex;
+}
+
+.sidakModalCard {
+  width: 100%;
+  max-width: 410px;
+  padding: 23px;
+  border: 1px solid rgba(127, 220, 255, .3);
+  border-radius: 17px;
+  color: #eaf8ff;
+  background: linear-gradient(145deg, #123653, #071c34);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .45);
+}
+
+.sidakModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.sidakModalHeader > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidakModalHeader .material-icons {
+  color: #67dff5;
+}
+
+.sidakModalHeader button {
+  border: 0;
+  color: #d8f5ff;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.sidakModalCard label {
+  display: block;
+  margin: 13px 0 6px;
+  color: #c6e6f7;
+  font-size: 10px;
+}
+
+.sidakModalCard input {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid rgba(145, 213, 244, .25);
+  border-radius: 8px;
+  outline: 0;
+  color: white;
+  background: rgba(0, 12, 28, .45);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.sidakModalCard input:focus {
+  border-color: #32c8ee;
+}
+
+#sidakSavePassword {
+  width: 100%;
+  height: 43px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(100deg, #0878d1, #00a9cf);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sidakPasswordMessage {
+  display: none;
+  margin-top: 12px;
+  padding: 9px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.sidakPasswordMessage.show {
+  display: block;
+}
+
+.sidakPasswordMessage.error {
+  display: block;
+  color: #ffdce2;
+  background: rgba(200, 40, 70, .2);
+}
+
+.sidakPasswordMessage.success {
+  display: block;
+  color: #d5fff0;
+  background: rgba(20, 150, 105, .2);
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 600px) {
+  #sidakLoginView {
+    padding: 22px 14px;
+  }
+
+  .sidakLoginWrapper {
+    max-width: 410px;
+  }
+
+  .sidakLoginCard {
+    padding: 27px 22px 23px;
+    border-radius: 21px;
+  }
+
+  .sidakLogoIcon {
+    width: 66px;
+    height: 66px;
+    border-radius: 19px;
+  }
+
+  .sidakLogoIcon .material-icons {
+    font-size: 37px;
+  }
+
+  .sidakLoginBrandTitle {
+    font-size: 21px;
+  }
+
+  .sidakLoginHeading h1 {
+    font-size: 21px;
+  }
+
+  #sidakUserBar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 14px;
+  }
+
+  .sidakUserActions {
+    width: 100%;
+  }
+
+  .sidakUserActions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidakLoginCard {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .sidakLoginBrandSubtitle {
+    font-size: 7px;
+  }
+
+  .sidakLoginFooter {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidakAurora,
+  .sidakLoginParticles span {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
