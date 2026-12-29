@@ -2,21 +2,14 @@
 /* ==========================================================
    SIDAK PAS
    LOGIN • SESSION • ACCESS CONTROL
-   GITHUB FRONTEND VERSION 1.1
-   FIX LOGIN VIEW LOADING
-   ========================================================== */
+
+   GITHUB FRONTEND
+   VERSION 1.1 — LOGIN LOADER FIX
+========================================================== */
 
 (() => {
+
   "use strict";
-
-  /* ========================================================
-     CONFIGURATION
-  ======================================================== */
-
-  const CONFIG = {
-    LOGIN_VIEW_URL: "./login/Login.html",
-    SESSION_KEY: "SIDAK_PAS_TOKEN"
-  };
 
   /* ========================================================
      AUTH OBJECT
@@ -29,6 +22,7 @@
     isAuthenticated: false,
 
     hasRole(roles) {
+
       if (!this.user) return false;
 
       if (!Array.isArray(roles)) {
@@ -39,24 +33,19 @@
         String(role).toLowerCase() ===
         String(this.user.role || "").toLowerCase()
       );
+
     },
 
     isAdmin() {
-      return this.hasRole("Administrator");
+      return this.hasRole(["Administrator"]);
     },
 
     canRegister() {
-      return this.hasRole([
-        "Registrasi",
-        "Administrator"
-      ]);
+      return this.hasRole(["Registrasi", "Administrator"]);
     },
 
     canEditAll() {
-      return this.hasRole([
-        "Registrasi",
-        "Administrator"
-      ]);
+      return this.hasRole(["Registrasi", "Administrator"]);
     },
 
     saveSession(token, user) {
@@ -65,16 +54,10 @@
       this.user = user;
       this.isAuthenticated = true;
 
-      sessionStorage.setItem(
-        CONFIG.SESSION_KEY,
-        token
-      );
+      sessionStorage.setItem("SIDAK_PAS_TOKEN", token);
 
-      const loginView =
-        document.getElementById("sidakLoginView");
-
-      const app =
-        document.getElementById("applicationContainer");
+      const loginView = document.getElementById("sidakLoginView");
+      const app = document.getElementById("applicationContainer");
 
       if (loginView) {
         loginView.style.display = "none";
@@ -98,37 +81,24 @@
 
       if (!this.user) return;
 
-      const name =
-        document.getElementById("sidakUserName");
+      const name = document.getElementById("sidakUserName");
+      const role = document.getElementById("sidakUserRole");
 
-      const role =
-        document.getElementById("sidakUserRole");
-
-      if (name) {
-        name.textContent = this.user.nama || "-";
-      }
-
-      if (role) {
-        role.textContent = this.user.role || "-";
-      }
+      if (name) name.textContent = this.user.nama || "-";
+      if (role) role.textContent = this.user.role || "-";
 
     },
 
     clearSession() {
 
-      sessionStorage.removeItem(
-        CONFIG.SESSION_KEY
-      );
+      sessionStorage.removeItem("SIDAK_PAS_TOKEN");
 
       this.token = null;
       this.user = null;
       this.isAuthenticated = false;
 
-      const loginView =
-        document.getElementById("sidakLoginView");
-
-      const app =
-        document.getElementById("applicationContainer");
+      const loginView = document.getElementById("sidakLoginView");
+      const app = document.getElementById("applicationContainer");
 
       if (app) {
         app.style.display = "none";
@@ -138,11 +108,8 @@
         loginView.style.display = "";
       }
 
-      const password =
-        document.getElementById("sidakLoginPassword");
-
-      const nip =
-        document.getElementById("sidakLoginNip");
+      const password = document.getElementById("sidakLoginPassword");
+      const nip = document.getElementById("sidakLoginNip");
 
       if (password) password.value = "";
       if (nip) nip.value = "";
@@ -162,18 +129,13 @@
      LOGIN MESSAGE
   ======================================================== */
 
-  window.SIDAK_loginMessage = function(
-    message,
-    type = "error"
-  ) {
+  window.SIDAK_loginMessage = function(message, type = "error") {
 
-    const element =
-      document.getElementById("sidakLoginMessage");
+    const element = document.getElementById("sidakLoginMessage");
 
     if (!element) return;
 
     element.textContent = message || "";
-
     element.className = "sidakLoginMessage";
 
     if (message) {
@@ -191,18 +153,13 @@
      PASSWORD MESSAGE
   ======================================================== */
 
-  function SIDAK_passwordMessage(
-    message,
-    type = "error"
-  ) {
+  function SIDAK_passwordMessage(message, type = "error") {
 
-    const element =
-      document.getElementById("sidakPasswordMessage");
+    const element = document.getElementById("sidakPasswordMessage");
 
     if (!element) return;
 
     element.textContent = message || "";
-
     element.className = "sidakPasswordMessage";
 
     if (message) {
@@ -213,7 +170,7 @@
 
 
   /* ========================================================
-     API VALIDATION
+     CHECK API
   ======================================================== */
 
   function SIDAK_checkAPI() {
@@ -224,7 +181,7 @@
     ) {
 
       throw new Error(
-        "API.js belum berhasil dimuat. Periksa file shared/Api.js."
+        "API belum tersedia. Periksa file shared/Api.js."
       );
 
     }
@@ -240,35 +197,25 @@
 
     event.preventDefault();
 
-    const nipElement =
-      document.getElementById("sidakLoginNip");
+    const nipElement = document.getElementById("sidakLoginNip");
+    const passwordElement = document.getElementById("sidakLoginPassword");
+    const button = document.getElementById("sidakLoginButton");
 
-    const passwordElement =
-      document.getElementById("sidakLoginPassword");
-
-    const button =
-      document.getElementById("sidakLoginButton");
-
-    if (!nipElement || !passwordElement || !button) {
-      return;
-    }
+    if (!nipElement || !passwordElement || !button) return;
 
     const nip = nipElement.value.trim();
     const password = passwordElement.value;
 
     if (!nip || !password) {
 
-      SIDAK_loginMessage(
-        "NIP dan password wajib diisi."
-      );
-
+      SIDAK_loginMessage("NIP dan password wajib diisi.");
       return;
 
     }
 
-    const originalText = button.innerHTML;
-
     button.disabled = true;
+
+    const originalText = button.innerHTML;
 
     button.innerHTML =
       '<span>MEMERIKSA...</span>' +
@@ -280,8 +227,7 @@
 
       SIDAK_checkAPI();
 
-      const result =
-        await window.SIDAK_API.login(nip, password);
+      const result = await SIDAK_API.login(nip, password);
 
       if (!result || !result.success) {
 
@@ -303,7 +249,7 @@
 
       }
 
-      window.SIDAK_AUTH.saveSession(
+      SIDAK_AUTH.saveSession(
         result.token,
         result.user
       );
@@ -313,8 +259,7 @@
       console.error("SIDAK LOGIN:", error);
 
       SIDAK_loginMessage(
-        error.message ||
-        "Terjadi kesalahan saat menghubungi server."
+        error.message || "Terjadi kesalahan saat menghubungi server."
       );
 
     } finally {
@@ -333,8 +278,7 @@
 
   async function SIDAK_restoreSession() {
 
-    const token =
-      sessionStorage.getItem(CONFIG.SESSION_KEY);
+    const token = sessionStorage.getItem("SIDAK_PAS_TOKEN");
 
     if (!token) return;
 
@@ -342,8 +286,7 @@
 
       SIDAK_checkAPI();
 
-      const result =
-        await window.SIDAK_API.getCurrentUser(token);
+      const result = await SIDAK_API.getCurrentUser(token);
 
       if (
         result &&
@@ -351,14 +294,14 @@
         result.user
       ) {
 
-        window.SIDAK_AUTH.saveSession(
+        SIDAK_AUTH.saveSession(
           token,
           result.user
         );
 
       } else {
 
-        window.SIDAK_AUTH.clearSession();
+        SIDAK_AUTH.clearSession();
 
         SIDAK_loginMessage(
           result?.message ||
@@ -369,15 +312,13 @@
 
     } catch (error) {
 
-      console.error(
-        "SIDAK RESTORE SESSION:",
-        error
-      );
+      console.error("SIDAK RESTORE SESSION:", error);
 
-      window.SIDAK_AUTH.clearSession();
+      SIDAK_AUTH.clearSession();
 
       SIDAK_loginMessage(
-        "Tidak dapat memulihkan sesi. Periksa koneksi API."
+        error.message ||
+        "Tidak dapat memulihkan sesi. Periksa koneksi internet."
       );
 
     }
@@ -391,18 +332,12 @@
 
   window.SIDAK_logout = async function() {
 
-    const token = window.SIDAK_AUTH.token;
+    const token = SIDAK_AUTH.token;
 
     try {
 
-      if (
-        token &&
-        window.SIDAK_API &&
-        typeof window.SIDAK_API.logout === "function"
-      ) {
-
-        await window.SIDAK_API.logout(token);
-
+      if (token) {
+        await SIDAK_API.logout(token);
       }
 
     } catch (error) {
@@ -411,7 +346,7 @@
 
     } finally {
 
-      window.SIDAK_AUTH.clearSession();
+      SIDAK_AUTH.clearSession();
 
     }
 
@@ -424,24 +359,18 @@
 
   function SIDAK_togglePassword() {
 
-    const input =
-      document.getElementById("sidakLoginPassword");
-
-    const button =
-      document.getElementById("sidakTogglePassword");
+    const input = document.getElementById("sidakLoginPassword");
+    const button = document.getElementById("sidakTogglePassword");
 
     if (!input || !button) return;
 
-    const icon =
-      button.querySelector(".material-icons");
+    const icon = button.querySelector(".material-icons");
 
     if (input.type === "password") {
 
       input.type = "text";
 
-      if (icon) {
-        icon.textContent = "visibility_off";
-      }
+      if (icon) icon.textContent = "visibility_off";
 
       button.setAttribute(
         "aria-label",
@@ -452,9 +381,7 @@
 
       input.type = "password";
 
-      if (icon) {
-        icon.textContent = "visibility";
-      }
+      if (icon) icon.textContent = "visibility";
 
       button.setAttribute(
         "aria-label",
@@ -472,8 +399,7 @@
 
   window.SIDAK_openPassword = function() {
 
-    const modal =
-      document.getElementById("sidakPasswordModal");
+    const modal = document.getElementById("sidakPasswordModal");
 
     if (!modal) return;
 
@@ -486,15 +412,13 @@
 
   window.SIDAK_closePassword = function() {
 
-    const modal =
-      document.getElementById("sidakPasswordModal");
+    const modal = document.getElementById("sidakPasswordModal");
 
     if (!modal) return;
 
     modal.classList.remove("show");
 
-    const form =
-      document.getElementById("sidakPasswordForm");
+    const form = document.getElementById("sidakPasswordForm");
 
     if (form) form.reset();
 
@@ -543,16 +467,6 @@
 
     }
 
-    if (newPassword.length > 128) {
-
-      SIDAK_passwordMessage(
-        "Password baru maksimal 128 karakter."
-      );
-
-      return;
-
-    }
-
     if (newPassword !== confirmPassword) {
 
       SIDAK_passwordMessage(
@@ -573,8 +487,6 @@
 
     }
 
-    const originalText = button.textContent;
-
     button.disabled = true;
     button.textContent = "MENYIMPAN...";
 
@@ -582,18 +494,16 @@
 
       SIDAK_checkAPI();
 
-      const result =
-        await window.SIDAK_API.changePassword(
-          window.SIDAK_AUTH.token,
-          oldPassword,
-          newPassword
-        );
+      const result = await SIDAK_API.changePassword(
+        SIDAK_AUTH.token,
+        oldPassword,
+        newPassword
+      );
 
       if (!result || !result.success) {
 
         SIDAK_passwordMessage(
-          result?.message ||
-          "Gagal memperbarui password."
+          result?.message || "Gagal memperbarui password."
         );
 
         return;
@@ -601,25 +511,19 @@
       }
 
       SIDAK_passwordMessage(
-        result.message ||
-        "Password berhasil diperbarui.",
+        result.message || "Password berhasil diperbarui.",
         "success"
       );
 
-      document
-        .getElementById("sidakPasswordForm")
-        .reset();
+      document.getElementById("sidakPasswordForm").reset();
 
       setTimeout(() => {
-        window.SIDAK_closePassword();
+        SIDAK_closePassword();
       }, 1600);
 
     } catch (error) {
 
-      console.error(
-        "SIDAK CHANGE PASSWORD:",
-        error
-      );
+      console.error("SIDAK CHANGE PASSWORD:", error);
 
       SIDAK_passwordMessage(
         error.message ||
@@ -629,7 +533,7 @@
     } finally {
 
       button.disabled = false;
-      button.textContent = originalText;
+      button.textContent = "SIMPAN PASSWORD";
 
     }
 
@@ -637,76 +541,41 @@
 
 
   /* ========================================================
-     LOGIN VIEW ERROR
+     SHOW LOAD ERROR
   ======================================================== */
 
   function SIDAK_showLoadError(message) {
 
-    const mount =
-      document.getElementById("loginMount");
+    const mount = document.getElementById("loginMount");
 
     if (!mount) return;
 
     mount.innerHTML = `
-      <div style="
-        min-height:100vh;
-        width:100%;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        box-sizing:border-box;
-        padding:25px;
-        color:#ffffff;
-        background:#06172d;
-        font-family:Poppins,Arial,sans-serif;
-        text-align:center;
-      ">
+      <div class="sidakFatalError">
 
-        <div style="
-          max-width:480px;
-          width:100%;
-          padding:35px;
-          border:1px solid rgba(255,255,255,.18);
-          border-radius:20px;
-          background:rgba(255,255,255,.07);
-          box-shadow:0 20px 60px rgba(0,0,0,.3);
-        ">
+        <div class="sidakFatalErrorCard">
 
-          <div style="
-            font-size:48px;
-            margin-bottom:15px;
-          ">⚠</div>
+          <h2>SIDAK PAS</h2>
 
-          <h2 style="
-            margin:0 0 12px;
-            color:#ffffff;
-          ">SIDAK PAS</h2>
+          <p>Halaman login gagal dimuat.</p>
 
           <p style="
-            line-height:1.7;
-            color:#d6e7f8;
-          ">Halaman login tidak berhasil dimuat.</p>
+            color:#ffb7c4;
+            font-size:12px;
+            background:rgba(255,60,90,.10);
+            padding:12px;
+            border-radius:8px;
+          ">
+            ${String(message).replace(/[&<>"']/g, char => ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;"
+            })[char])}
+          </p>
 
-          <p style="
-            font-size:13px;
-            line-height:1.6;
-            color:#ffb9c3;
-            overflow-wrap:anywhere;
-          ">${SIDAK_escapeHTML(message)}</p>
-
-          <button
-            type="button"
-            onclick="location.reload()"
-            style="
-              margin-top:15px;
-              padding:12px 25px;
-              border:0;
-              border-radius:10px;
-              color:#06203d;
-              background:#ffffff;
-              font-weight:700;
-              cursor:pointer;
-            ">
+          <button onclick="location.reload()">
             MUAT ULANG
           </button>
 
@@ -719,66 +588,29 @@
 
 
   /* ========================================================
-     HTML ESCAPE
-  ======================================================== */
-
-  function SIDAK_escapeHTML(value) {
-
-    return String(value || "").replace(
-      /[&<>"']/g,
-      char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]
-    );
-
-  }
-
-
-  /* ========================================================
      LOAD LOGIN HTML
   ======================================================== */
 
   async function SIDAK_loadLoginView() {
 
-    const mount =
-      document.getElementById("loginMount");
-
-    const app =
-      document.getElementById("applicationContainer");
+    const mount = document.getElementById("loginMount");
 
     if (!mount) {
 
-      console.error(
-        "SIDAK PAS: Elemen #loginMount tidak ditemukan."
-      );
+      console.error("Elemen loginMount tidak ditemukan.");
 
       return;
 
     }
 
-    // Pastikan aplikasi tersembunyi sebelum login.
-    if (app) {
-      app.style.display = "none";
-    }
+    const loginURL = new URL(
+      "./login/Login.html",
+      document.baseURI
+    );
 
-    mount.style.display = "block";
-    mount.style.minHeight = "100vh";
+    console.log("SIDAK PAS: memuat login dari", loginURL.href);
 
     try {
-
-      const loginURL = new URL(
-        CONFIG.LOGIN_VIEW_URL,
-        document.baseURI
-      );
-
-      console.info(
-        "SIDAK PAS: Memuat Login HTML:",
-        loginURL.href
-      );
 
       const response = await fetch(loginURL.href, {
         method: "GET",
@@ -788,35 +620,22 @@
       if (!response.ok) {
 
         throw new Error(
-          "HTTP " +
-          response.status +
-          " - Login.html tidak ditemukan. Periksa nama folder dan file."
+          "Login.html tidak ditemukan. HTTP " + response.status
         );
 
       }
 
       const html = await response.text();
 
-      if (!html || !html.trim()) {
+      if (!html || !html.includes('id="sidakLoginForm"')) {
 
         throw new Error(
-          "Login.html berhasil diakses tetapi isinya kosong."
-        );
-
-      }
-
-      if (!html.includes("sidakLoginForm")) {
-
-        throw new Error(
-          "Elemen sidakLoginForm tidak ditemukan di Login.html."
+          "Isi Login.html tidak lengkap atau form sidakLoginForm tidak ditemukan."
         );
 
       }
 
       mount.innerHTML = html;
-
-      const loginView =
-        document.getElementById("sidakLoginView");
 
       const loginForm =
         document.getElementById("sidakLoginForm");
@@ -824,16 +643,14 @@
       const toggleButton =
         document.getElementById("sidakTogglePassword");
 
-      if (!loginView || !loginForm) {
+      const passwordForm =
+        document.getElementById("sidakPasswordForm");
 
-        throw new Error(
-          "Struktur form login tidak lengkap."
-        );
+      if (!loginForm) {
+
+        throw new Error("Elemen form login tidak berhasil dipasang.");
 
       }
-
-      // Pastikan login terlihat.
-      loginView.style.display = "";
 
       loginForm.addEventListener(
         "submit",
@@ -849,9 +666,6 @@
 
       }
 
-      const passwordForm =
-        document.getElementById("sidakPasswordForm");
-
       if (passwordForm) {
 
         passwordForm.addEventListener(
@@ -861,24 +675,15 @@
 
       }
 
-      console.info(
-        "SIDAK PAS: Login view berhasil dimuat."
-      );
+      console.log("SIDAK PAS: halaman login berhasil dimuat.");
 
-      // Periksa session setelah form berhasil tampil.
       await SIDAK_restoreSession();
 
     } catch (error) {
 
-      console.error(
-        "SIDAK LOAD LOGIN:",
-        error
-      );
+      console.error("SIDAK LOAD LOGIN:", error);
 
-      SIDAK_showLoadError(
-        error.message ||
-        "Kesalahan tidak diketahui saat memuat halaman login."
-      );
+      SIDAK_showLoadError(error.message);
 
     }
 
@@ -889,28 +694,16 @@
      INITIALIZATION
   ======================================================== */
 
-  function SIDAK_initialize() {
-
-    console.info(
-      "SIDAK PAS: Login script initialized."
-    );
-
-    SIDAK_loadLoginView();
-
-  }
-
-
   if (document.readyState === "loading") {
 
     document.addEventListener(
       "DOMContentLoaded",
-      SIDAK_initialize,
-      { once: true }
+      SIDAK_loadLoginView
     );
 
   } else {
 
-    SIDAK_initialize();
+    SIDAK_loadLoginView();
 
   }
 
