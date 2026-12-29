@@ -1,42 +1,109 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0878E8">
-  <title>SIDAK PAS | Frontend</title>
-  <style>
-    * { box-sizing: border-box; }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b35">
+  <title>SIDAK PAS | Monitoring Pembimbingan Klien</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #dceef8, #ffffff);
-      color: #123456;
-    }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-    .card {
-      width: min(90%, 460px);
-      padding: 40px 28px;
-      text-align: center;
-      background: rgba(255,255,255,.85);
-      border: 1px solid #c8e0f2;
-      border-radius: 24px;
-      box-shadow: 0 18px 50px rgba(20,70,120,.15);
-    }
-
-    h1 { margin-bottom: 10px; }
-    p { color: #58728a; line-height: 1.6; }
-  </style>
+  <link rel="stylesheet" href="./login/LoginStyle.css">
 </head>
+
 <body>
-  <main class="card">
-    <h1>SIDAK PAS</h1>
-    <p>Frontend GitHub berhasil dijalankan.</p>
-    <p>Persiapan infrastruktur berhasil.</p>
-  </main>
+
+  <!-- LOGIN VIEW -->
+  <main id="loginMount"></main>
+
+  <!-- APPLICATION CONTAINER -->
+  <div id="applicationContainer" style="display:none;">
+
+    <!-- USER TOP BAR -->
+    <header id="sidakUserBar">
+
+      <div class="sidakUserInfo">
+        <div class="sidakUserAvatar">
+          <span class="material-icons">account_circle</span>
+        </div>
+
+        <div class="sidakUserIdentity">
+          <div id="sidakUserName">-</div>
+          <div id="sidakUserRole">-</div>
+        </div>
+      </div>
+
+      <div class="sidakUserActions">
+        <button type="button" id="sidakChangePassword"
+                onclick="SIDAK_openPassword()">
+          <span class="material-icons">key</span>
+          <span>Ganti Password</span>
+        </button>
+
+        <button type="button" id="sidakLogout"
+                onclick="SIDAK_logout()">
+          <span class="material-icons">logout</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PASSWORD MODAL -->
+    <div id="sidakPasswordModal" class="sidakModal">
+      <div class="sidakModalCard">
+
+        <div class="sidakModalHeader">
+          <div>
+            <span class="material-icons">lock_reset</span>
+            GANTI PASSWORD
+          </div>
+
+          <button type="button" onclick="SIDAK_closePassword()">
+            &times;
+          </button>
+        </div>
+
+        <form id="sidakPasswordForm">
+
+          <label for="sidakOldPassword">Password Lama</label>
+          <input type="password" id="sidakOldPassword"
+                 autocomplete="current-password" required>
+
+          <label for="sidakNewPassword">Password Baru</label>
+          <input type="password" id="sidakNewPassword"
+                 autocomplete="new-password" minlength="8" required>
+
+          <label for="sidakConfirmPassword">
+            Konfirmasi Password Baru
+          </label>
+          <input type="password" id="sidakConfirmPassword"
+                 autocomplete="new-password" minlength="8" required>
+
+          <div id="sidakPasswordMessage"
+               class="sidakPasswordMessage"></div>
+
+          <button type="submit" id="sidakSavePassword">
+            SIMPAN PASSWORD
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- MODULE CONTAINER -->
+    <main id="pageContainer">
+      <section id="moduleMount"></section>
+    </main>
+
+  </div>
+
+  <!-- API + LOGIN SCRIPT -->
+  <script src="./shared/Api.js"></script>
+  <script src="./login/LoginScript.js"></script>
+
 </body>
 </html>
