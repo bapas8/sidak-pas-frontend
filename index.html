@@ -1,26 +1,136 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071b35">
+
   <title>SIDAK PAS | Monitoring Pembimbingan Klien</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="./login/LoginStyle.css">
+
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #loginMount {
+      min-height: 100vh;
+    }
+
+    .sidakInitialLoading {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #071b35;
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .sidakInitialLoading .material-icons {
+      font-size: 48px;
+      color: #53dfff;
+      animation: sidakLoadingPulse 1.2s infinite ease-in-out;
+    }
+
+    .sidakInitialLoading strong {
+      font-size: 19px;
+      letter-spacing: 2px;
+    }
+
+    .sidakInitialLoading small {
+      color: #a9c6df;
+      font-size: 12px;
+    }
+
+    @keyframes sidakLoadingPulse {
+      0%, 100% { opacity: .45; transform: scale(.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .sidakFatalError {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      box-sizing: border-box;
+      background: #071b35;
+      color: white;
+      text-align: center;
+    }
+
+    .sidakFatalErrorCard {
+      width: 100%;
+      max-width: 480px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 18px;
+      background: rgba(255,255,255,.07);
+      box-sizing: border-box;
+    }
+
+    .sidakFatalErrorCard h2 {
+      color: #58dcff;
+      margin-top: 0;
+    }
+
+    .sidakFatalErrorCard p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #c5d7e8;
+      overflow-wrap: anywhere;
+    }
+
+    .sidakFatalErrorCard button {
+      margin-top: 15px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 9px;
+      background: #18bde8;
+      color: #06213a;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #applicationContainer {
+      display: none;
+    }
+  </style>
 </head>
 
 <body>
 
   <!-- LOGIN VIEW -->
-  <main id="loginMount"></main>
+  <main id="loginMount">
+    <div class="sidakInitialLoading">
+      <span class="material-icons">admin_panel_settings</span>
+      <strong>SIDAK PAS</strong>
+      <small>Memuat halaman login...</small>
+    </div>
+  </main>
 
   <!-- APPLICATION CONTAINER -->
-  <div id="applicationContainer" style="display:none;">
+  <div id="applicationContainer">
 
     <!-- USER TOP BAR -->
     <header id="sidakUserBar">
@@ -37,53 +147,84 @@
       </div>
 
       <div class="sidakUserActions">
-        <button type="button" id="sidakChangePassword"
-                onclick="SIDAK_openPassword()">
+
+        <button
+          type="button"
+          id="sidakChangePassword"
+          onclick="SIDAK_openPassword()">
+
           <span class="material-icons">key</span>
           <span>Ganti Password</span>
+
         </button>
 
-        <button type="button" id="sidakLogout"
-                onclick="SIDAK_logout()">
+        <button
+          type="button"
+          id="sidakLogout"
+          onclick="SIDAK_logout()">
+
           <span class="material-icons">logout</span>
           <span>Keluar</span>
+
         </button>
+
       </div>
     </header>
 
     <!-- PASSWORD MODAL -->
     <div id="sidakPasswordModal" class="sidakModal">
+
       <div class="sidakModalCard">
 
         <div class="sidakModalHeader">
+
           <div>
             <span class="material-icons">lock_reset</span>
             GANTI PASSWORD
           </div>
 
-          <button type="button" onclick="SIDAK_closePassword()">
+          <button
+            type="button"
+            onclick="SIDAK_closePassword()">
             &times;
           </button>
+
         </div>
 
         <form id="sidakPasswordForm">
 
           <label for="sidakOldPassword">Password Lama</label>
-          <input type="password" id="sidakOldPassword"
-                 autocomplete="current-password" required>
+
+          <input
+            type="password"
+            id="sidakOldPassword"
+            autocomplete="current-password"
+            required>
 
           <label for="sidakNewPassword">Password Baru</label>
-          <input type="password" id="sidakNewPassword"
-                 autocomplete="new-password" minlength="8" required>
+
+          <input
+            type="password"
+            id="sidakNewPassword"
+            autocomplete="new-password"
+            minlength="8"
+            required>
 
           <label for="sidakConfirmPassword">
             Konfirmasi Password Baru
           </label>
-          <input type="password" id="sidakConfirmPassword"
-                 autocomplete="new-password" minlength="8" required>
 
-          <div id="sidakPasswordMessage"
-               class="sidakPasswordMessage"></div>
+          <input
+            type="password"
+            id="sidakConfirmPassword"
+            autocomplete="new-password"
+            minlength="8"
+            required>
+
+          <div
+            id="sidakPasswordMessage"
+            class="sidakPasswordMessage">
+          </div>
 
           <button type="submit" id="sidakSavePassword">
             SIMPAN PASSWORD
@@ -100,9 +241,22 @@
 
   </div>
 
-  <!-- API + LOGIN SCRIPT -->
-  <script src="./shared/Api.js"></script>
-  <script src="./login/LoginScript.js"></script>
+  <!-- API -->
+  <script
+    src="./shared/Api.js"
+    onerror="
+      console.error('SIDAK PAS: shared/Api.js gagal dimuat.');
+    ">
+  </script>
+
+  <!-- LOGIN SCRIPT -->
+  <script
+    src="./login/LoginScript.js"
+    onerror="
+      document.getElementById('loginMount').innerHTML =
+      '<div class=&quot;sidakFatalError&quot;><div class=&quot;sidakFatalErrorCard&quot;><h2>SIDAK PAS</h2><p>LoginScript.js gagal dimuat. Periksa lokasi dan nama file di GitHub.</p><button onclick=&quot;location.reload()&quot;>MUAT ULANG</button></div></div>';
+    ">
+  </script>
 
 </body>
 </html>
