@@ -1,1 +1,102 @@
+<div id="sidakLoginView">
 
+  <div class="sidakLoginBackground" aria-hidden="true"></div>
+  <div class="sidakLoginParticles" aria-hidden="true"></div>
+
+  <div class="sidakLoginWrapper">
+
+    <div class="sidakLoginCard">
+
+      <div class="sidakLoginLogo">
+
+        <div class="sidakLoginLogoIcon">
+          <span class="material-icons">shield</span>
+        </div>
+
+        <div class="sidakLoginLogoText">
+          <h1>SIDAK PAS</h1>
+          <span>SISTEM INFORMASI DATA KLIEN PEMASYARAKATAN</span>
+        </div>
+
+      </div>
+
+      <div class="sidakLoginDivider"></div>
+
+      <div class="sidakLoginHeading">
+        <h2>Selamat Datang</h2>
+        <p>Silakan login untuk mengakses SIDAK PAS.</p>
+      </div>
+
+      <form id="sidakLoginForm">
+
+        <div class="sidakLoginField">
+          <label for="sidakLoginNip">NIP PEGAWAI</label>
+
+          <div class="sidakLoginInput">
+            <span class="material-icons">badge</span>
+
+            <input
+              type="text"
+              id="sidakLoginNip"
+              placeholder="Masukkan NIP pegawai"
+              autocomplete="username"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="sidakLoginField">
+          <label for="sidakLoginPassword">PASSWORD</label>
+
+          <div class="sidakLoginInput">
+            <span class="material-icons">lock</span>
+
+            <input
+              type="password"
+              id="sidakLoginPassword"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              id="sidakTogglePassword"
+              aria-label="Tampilkan password"
+            >
+              <span class="material-icons">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="sidakLoginMessage"
+          class="sidakLoginMessage"
+        ></div>
+
+        <button
+          type="submit"
+          id="sidakLoginButton"
+          class="sidakLoginButton"
+        >
+          <span class="sidakLoginButtonText">MASUK KE SISTEM</span>
+          <span class="material-icons">arrow_forward</span>
+        </button>
+
+      </form>
+
+      <div class="sidakLoginFooter">
+        <span class="material-icons">verified_user</span>
+        <span>Akses terbatas untuk pengguna terdaftar</span>
+      </div>
+
+    </div>
+
+    <div class="sidakLoginCopyright">
+      MONITORING PEMBIMBINGAN KLIEN
+      <span>BALAI PEMASYARAKATAN se-KEPULAUAN RIAU</span>
+    </div>
+
+  </div>
+
+</div>
