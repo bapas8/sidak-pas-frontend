@@ -5,7 +5,7 @@
 
 window.SIDAK_API = {
   // GANTI URL INI dengan URL Web App hasil Deploy Apps Script Anda
-  URL: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOY_ANDA/exec",
+  URL: "https://script.google.com/macros/s/AKfycbxwFdRhND2s_1sIg8VdGougOzIkCb-hXcxz_Hv_qhiha2WOgE2VgA-UnHZ-0icUxSto/exec",
 
   call: async function(action, payload = {}) {
     const token =
