@@ -313,7 +313,7 @@
   }
 
   /* ========================================================
-05. LOAD DASHBOARD DATA (API MODE - GITHUB PAGES)
+     05. LOAD DASHBOARD DATA (API MODE - GITHUB PAGES)
   ======================================================== */
 
   async function loadDashboard() {
@@ -1822,7 +1822,7 @@
   }
 
   /* ========================================================
-20. LIVE SUMMARY REFRESH — AUTO UPDATE CARDS
+     20. LIVE SUMMARY REFRESH — AUTO UPDATE CARDS
   ======================================================== */
 
   function startDashboardLiveRefresh() {
@@ -1837,7 +1837,7 @@
       DASHBOARD_LIVE_REFRESH_INTERVAL
     );
   }
-  
+
   async function refreshDashboardLiveSummary() {
     if (
       liveSummaryInFlight ||
