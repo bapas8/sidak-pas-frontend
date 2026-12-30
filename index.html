@@ -120,18 +120,22 @@
     }
 
     (async function initApp() {
+  // 1. Muat & jalankan Login dulu (wajib berhasil)
   try {
-    // Muat HTML Login & Dashboard secara bersamaan
-    await Promise.all([
-      loadView("loginViewMount", "views/login.html?v=1.0"),
-      loadView("dashboardViewMount", "views/dashboard.html?v=1.0")
-    ]);
-
-    // Setelah HTML terpasang, jalankan script-nya
-    await loadScript("js/dashboard.js?v=1.0");
+    await loadView("loginViewMount", "views/login.html?v=1.0");
     await loadScript("js/login.js?v=1.0");
+    console.log("Login siap.");
   } catch (err) {
-    console.error("Gagal inisialisasi aplikasi:", err);
+    console.error("Error memuat Login:", err);
+  }
+
+  // 2. Muat & jalankan Dashboard secara terpisah
+  try {
+    await loadView("dashboardViewMount", "views/dashboard.html?v=1.0");
+    await loadScript("js/dashboard.js?v=1.0");
+    console.log("Dashboard siap.");
+  } catch (err) {
+    console.error("Error memuat Dashboard:", err);
   }
 })();
   </script>
