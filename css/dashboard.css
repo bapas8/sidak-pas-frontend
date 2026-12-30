@@ -3702,3 +3702,927 @@ body::after {
     .pk-slide-total { margin-left: 28px !important; min-height: 18px !important; }
     .pk-slide:hover { transform: none !important; }
 }
+/* END VERSION 6.3 — retained as base */
+
+
+/* ==========================================================
+   VERSION 6.4 — GOLD ICE FILTER / SMOOTH PK / MOBILE TABLE
+   Based on complete v6.3 stylesheet. Existing selectors retained.
+========================================================== */
+
+/* 01. CLOCK — text only, crisp warm gold */
+.clock-box {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 5px 2px !important;
+    overflow: visible !important;
+}
+.clock-box::before,
+.clock-box::after { display: none !important; }
+#digitalClock {
+    color: #f4d47b !important;
+    text-shadow: none !important;
+    filter: none !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.15px !important;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+}
+#digitalDate {
+    color: #f1d58e !important;
+    text-shadow: none !important;
+    filter: none !important;
+    font-weight: 750 !important;
+    letter-spacing: .35px !important;
+}
+
+/* 02. CASE FILTER — two-row premium ice glass composition */
+.pk-section {
+    grid-template-columns: minmax(300px,.92fr) minmax(0,2.08fr) !important;
+    gap: 12px !important;
+}
+.case-filter-panel {
+    min-height: 0 !important;
+    padding: 13px 14px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows: auto minmax(0,1fr) !important;
+    align-items: stretch !important;
+    gap: 11px 12px !important;
+    border: 1.5px solid rgba(205,165,67,.95) !important;
+    border-radius: 21px !important;
+    background:
+        radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.90),transparent 44%),
+        radial-gradient(ellipse at 100% 100%,rgba(105,183,255,.25),transparent 52%),
+        linear-gradient(135deg,rgba(236,248,255,.88),rgba(187,222,255,.76) 52%,rgba(228,241,255,.88)) !important;
+    box-shadow:
+        0 12px 24px rgba(8,42,91,.24),
+        0 4px 8px rgba(10,53,104,.16),
+        0 0 0 2px rgba(255,255,255,.70),
+        0 0 0 4px rgba(193,151,57,.24),
+        inset 0 2px 0 rgba(255,255,255,.98),
+        inset 0 -3px 0 rgba(126,161,203,.28),
+        inset 2px 0 0 rgba(255,255,255,.72) !important;
+    backdrop-filter: blur(13px) saturate(1.25) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(1.25) !important;
+}
+.case-filter-panel::before {
+    left: 13px !important;
+    right: 13px !important;
+    top: 0 !important;
+    height: 2px !important;
+    background: linear-gradient(90deg,transparent,#fff4c6 18%,#c49a3b 50%,#fff4c6 82%,transparent) !important;
+    box-shadow: 0 0 8px rgba(214,177,83,.58) !important;
+}
+.case-filter-panel::after {
+    width: 180px !important;
+    height: 180px !important;
+    background: radial-gradient(circle,rgba(72,159,255,.20),transparent 70%) !important;
+}
+.case-select-wrapper {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: 43px auto minmax(0,1fr) !important;
+    grid-template-rows: minmax(48px,auto) !important;
+    align-items: center !important;
+    gap: 0 12px !important;
+    padding: 5px 7px 5px 5px !important;
+    border: 1px solid rgba(194,151,55,.86) !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg,rgba(255,255,255,.82),rgba(224,240,255,.72)) !important;
+    box-shadow: 0 4px 9px rgba(17,61,110,.12),inset 0 1px 0 #fff !important;
+}
+.case-select-wrapper::before {
+    content: "gavel";
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-family: "Material Icons";
+    font-size: 23px;
+    background: radial-gradient(circle at 30% 20%,#4c8fff,#0644a7 62%,#052b70);
+    border: 2px solid #e7c76f;
+    box-shadow: 0 4px 8px rgba(0,26,79,.35),inset 0 2px 2px rgba(255,255,255,.65),inset 0 -3px 5px rgba(0,0,0,.25);
+}
+.case-select-wrapper label {
+    grid-column: 2 !important;
+    margin: 0 !important;
+    color: #123b79 !important;
+    font-size: clamp(13px,1.2vw,19px) !important;
+    font-weight: 950 !important;
+    letter-spacing: .2px !important;
+    white-space: nowrap !important;
+}
+.case-select {
+    grid-column: 3 !important;
+    width: 100% !important;
+    height: 43px !important;
+    min-width: 0 !important;
+    padding: 0 13px !important;
+    color: #123d7d !important;
+    font-size: clamp(11px,.9vw,14px) !important;
+    font-weight: 900 !important;
+    border: 1.5px solid #2586e9 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(180deg,#fff 0%,#f4faff 100%) !important;
+    box-shadow: inset 0 2px 4px rgba(24,77,135,.10),0 2px 5px rgba(16,74,140,.10) !important;
+    color-scheme: light;
+}
+.case-select option { background: #fff !important; color: #123d7d !important; }
+.case-select:hover,
+.case-select:focus {
+    border-color: #075ec4 !important;
+    box-shadow: 0 0 0 3px rgba(37,134,233,.14),inset 0 2px 4px rgba(24,77,135,.08) !important;
+}
+.case-total-card {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 12px 8px !important;
+    border: 1.5px solid rgba(196,151,54,.95) !important;
+    border-radius: 18px !important;
+    background:
+        radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.25),transparent 48%),
+        linear-gradient(145deg,rgba(0,94,201,.96),rgba(0,44,122,.97) 62%,rgba(0,26,83,.98)) !important;
+    box-shadow:
+        0 8px 15px rgba(0,34,92,.32),
+        0 0 0 2px rgba(255,255,255,.58),
+        inset 0 2px 0 rgba(255,255,255,.75),
+        inset 0 -5px 0 rgba(0,10,49,.35),
+        inset 2px 0 0 rgba(255,255,255,.20) !important;
+}
+.case-total-card > span {
+    color: #f4f8ff !important;
+    font-size: clamp(11px,.95vw,15px) !important;
+    font-weight: 950 !important;
+    letter-spacing: 1px !important;
+}
+.case-total-card h2 {
+    color: #fff !important;
+    font-size: clamp(36px,3.15vw,57px) !important;
+    line-height: .98 !important;
+    font-weight: 950 !important;
+    margin: 3px 0 !important;
+    text-shadow: 0 3px 2px rgba(0,12,53,.45),0 0 12px rgba(255,255,255,.24) !important;
+}
+.case-total-card small {
+    color: #dceeff !important;
+    font-size: clamp(8px,.65vw,10px) !important;
+    font-weight: 800 !important;
+    letter-spacing: .35px !important;
+}
+.case-subtotal-grid {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: repeat(2,minmax(0,1fr)) !important;
+    gap: 9px !important;
+    min-height: 0 !important;
+}
+.case-subtotal-card {
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 9px 14px !important;
+    text-align: left !important;
+    border: 1.5px solid rgba(196,151,54,.92) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(135deg,rgba(255,255,255,.91),rgba(216,237,255,.82)) !important;
+    box-shadow: 0 6px 12px rgba(20,63,111,.18),inset 0 2px 0 #fff,inset 0 -2px 0 rgba(91,135,185,.16) !important;
+}
+.case-subtotal-label {
+    color: #123c79 !important;
+    font-size: clamp(10px,.85vw,14px) !important;
+    font-weight: 950 !important;
+    letter-spacing: .35px !important;
+    line-height: 1.15 !important;
+}
+.case-subtotal-card h3 {
+    margin: 0 !important;
+    font-size: clamp(27px,2.4vw,43px) !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+}
+.case-adult h3 { color: #075ec4 !important; }
+.case-child h3 { color: #07995c !important; }
+
+/* 03. PK cards — taller, roomier bottom statistics, lower touch cost */
+.pk-slideshow {
+    min-height: 0 !important;
+    padding: 7px 3px 10px !important;
+    overflow: visible !important;
+}
+.pk-slide-container {
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    grid-template-rows: minmax(0,1fr) !important;
+    gap: 12px !important;
+    padding: 5px 5px 12px !important;
+    align-items: stretch !important;
+}
+.pk-slide {
+    min-height: 158px !important;
+    padding: 16px 13px 14px 15px !important;
+    border-radius: 19px !important;
+    contain: layout paint style !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    transform: translateZ(0) !important;
+    transition: border-color .16s ease,box-shadow .16s ease !important;
+    /* Keep the glass luminous without expensive live backdrop filtering. */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow:
+        0 13px 22px rgba(0,8,35,.36),
+        0 5px 9px rgba(0,10,45,.22),
+        0 0 0 1px rgba(255,255,255,.48),
+        0 0 16px color-mix(in srgb,var(--pk-accent) 42%,transparent),
+        inset 0 2px 0 rgba(255,255,255,.96),
+        inset 2px 0 0 rgba(255,255,255,.30),
+        inset 0 -5px 0 rgba(0,0,0,.20) !important;
+}
+.pk-slide > * { transform: none !important; }
+.pk-slide:hover {
+    transform: translateZ(0) !important;
+    filter: none !important;
+    border-color: color-mix(in srgb,var(--pk-accent) 75%,white) !important;
+    box-shadow:
+        0 15px 24px rgba(0,8,35,.39),
+        0 0 19px color-mix(in srgb,var(--pk-accent) 50%,transparent),
+        inset 0 2px 0 rgba(255,255,255,.98),
+        inset 0 -5px 0 rgba(0,0,0,.20) !important;
+}
+.pk-slide-label,
+.pk-slide-name { margin-left: 55px !important; }
+.pk-slide-total {
+    margin-left: 55px !important;
+    padding: 4px 0 7px 4px !important;
+    min-height: 48px !important;
+}
+.pk-slide-detail {
+    margin-top: auto !important;
+    min-height: 37px !important;
+    padding: 9px 8px 5px !important;
+    gap: 7px 12px !important;
+    border-top: 1px solid rgba(255,255,255,.72) !important;
+}
+.pk-slide-detail div {
+    gap: 6px !important;
+    padding: 2px 3px !important;
+}
+.pk-slide-detail span { font-size: clamp(8px,.62vw,10px) !important; }
+.pk-slide-detail strong { font-size: clamp(11px,.85vw,14px) !important; }
+
+/* 04. Table — horizontal scroll on narrow screens; never crop headings */
+.table-wrapper {
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #3989d5 rgba(220,238,255,.75);
+    touch-action: pan-x pan-y;
+}
+.table-wrapper::-webkit-scrollbar { height: 8px; width: 7px; }
+.table-wrapper::-webkit-scrollbar-track { background: rgba(210,231,251,.75); border-radius: 10px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#4a9de8,#1458a7); border-radius: 10px; border: 1px solid rgba(255,255,255,.7); }
+#klienTable { min-width: 1120px !important; width: 1120px !important; table-layout: fixed !important; }
+#klienTable thead,
+#klienTable tbody { width: 1120px !important; }
+#klienTable thead tr,
+#klienTable tbody tr { width: 1120px !important; }
+#klienTable th { white-space: normal !important; overflow-wrap: normal !important; }
+
+/* 05. Tablet: maintain a two-by-two PK layout and taller filter */
+@media (max-width:1000px) {
+    .pk-section {
+        grid-template-columns: minmax(245px,.92fr) minmax(0,2.08fr) !important;
+        gap: 9px !important;
+    }
+    .case-filter-panel { padding: 10px !important; gap: 8px !important; }
+    .case-select-wrapper { grid-template-columns: 35px auto minmax(0,1fr) !important; gap: 0 7px !important; }
+    .case-select-wrapper::before { width: 33px; height: 33px; font-size: 20px; }
+    .case-select-wrapper label { font-size: 12px !important; }
+    .case-select { height: 38px !important; font-size: 10px !important; padding: 0 7px !important; }
+    .case-total-card h2 { font-size: clamp(29px,3vw,43px) !important; }
+    .case-subtotal-card { padding: 7px 9px !important; }
+    .case-subtotal-label { font-size: 10px !important; }
+    .case-subtotal-card h3 { font-size: clamp(23px,2.8vw,34px) !important; }
+    .pk-slide-container { grid-template-columns: repeat(2,minmax(0,1fr)) !important; grid-template-rows: repeat(2,minmax(0,1fr)) !important; gap: 9px !important; }
+    .pk-slide { min-height: 105px !important; padding: 10px 9px 8px 10px !important; }
+    .pk-slide-label,.pk-slide-name,.pk-slide-total { margin-left: 43px !important; }
+    .pk-slide-total { min-height: 31px !important; }
+    .pk-slide-detail { min-height: 27px !important; padding: 6px 6px 4px !important; }
+    .pk-slide-detail div { padding: 2px 3px !important; }
+    .pk-slide-detail span { font-size: 7px !important; }
+    .pk-slide-detail strong { font-size: 10px !important; }
+    .table-wrapper { overflow-x: auto !important; overflow-y: auto !important; }
+    #klienTable,#klienTable thead,#klienTable tbody,#klienTable thead tr,#klienTable tbody tr { width: 1120px !important; }
+}
+
+/* 06. Mobile: stack dashboard naturally so filter and table remain usable */
+@media (max-width:600px) {
+    html,body { height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; }
+    .dashboard-klien {
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow: visible !important;
+        display: grid !important;
+        grid-template-rows: auto auto auto minmax(290px,auto) !important;
+        gap: 9px !important;
+        padding: 6px !important;
+    }
+    .top-dashboard { grid-template-columns: 1fr !important; gap: 4px !important; }
+    .left-panel { display: flex !important; justify-content: center !important; }
+    .clock-box { min-height: 0 !important; width: auto !important; padding: 2px 5px !important; }
+    #digitalClock { font-size: 23px !important; }
+    #digitalDate { font-size: 10px !important; margin-top: 1px !important; }
+    .stats-top { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+    .pk-section {
+        min-height: 285px !important;
+        grid-template-columns: minmax(0,.95fr) minmax(0,1.35fr) !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+    }
+    .case-filter-panel {
+        min-height: 285px !important;
+        padding: 9px 7px !important;
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: auto minmax(92px,1fr) minmax(0,1fr) !important;
+        gap: 7px !important;
+        border-radius: 15px !important;
+    }
+    .case-select-wrapper {
+        grid-column: 1 !important;
+        grid-template-columns: 27px minmax(0,1fr) !important;
+        grid-template-rows: auto 34px !important;
+        gap: 4px 5px !important;
+        padding: 6px !important;
+        border-radius: 11px !important;
+    }
+    .case-select-wrapper::before {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: 25px !important;
+        height: 25px !important;
+        font-size: 15px !important;
+    }
+    .case-select-wrapper label {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        font-size: clamp(9px,2.5vw,12px) !important;
+        white-space: normal !important;
+        line-height: 1.05 !important;
+    }
+    .case-select {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        height: 33px !important;
+        font-size: 9px !important;
+        padding: 0 5px !important;
+        border-radius: 8px !important;
+    }
+    .case-total-card {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        padding: 7px 3px !important;
+        border-radius: 12px !important;
+        gap: 2px !important;
+    }
+    .case-total-card > span { font-size: 9px !important; letter-spacing: .5px !important; }
+    .case-total-card h2 { font-size: clamp(26px,7vw,37px) !important; }
+    .case-total-card small { font-size: 6.5px !important; }
+    .case-subtotal-grid {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: repeat(2,minmax(0,1fr)) !important;
+        gap: 6px !important;
+    }
+    .case-subtotal-card { padding: 6px 7px !important; border-radius: 10px !important; gap: 4px !important; }
+    .case-subtotal-label { font-size: 8px !important; }
+    .case-subtotal-card h3 { font-size: clamp(20px,5.2vw,27px) !important; }
+    .pk-slideshow { min-height: 285px !important; padding: 2px 0 6px !important; }
+    .pk-slide-container {
+        min-height: 275px !important;
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        grid-template-rows: repeat(2,minmax(0,1fr)) !important;
+        gap: 7px !important;
+        padding: 3px 3px 8px !important;
+    }
+    .pk-slide {
+        min-height: 130px !important;
+        padding: 9px 7px 7px !important;
+        gap: 3px !important;
+        border-radius: 13px !important;
+        transform: translateZ(0) !important;
+        transition: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    .pk-slide::before { left: 7px !important; top: 8px !important; width: 25px !important; height: 25px !important; font-size: 16px !important; }
+    .pk-slide-label,.pk-slide-name { margin-left: 32px !important; }
+    .pk-slide-label { font-size: 6px !important; line-height: 1.1 !important; }
+    .pk-slide-name { min-height: 23px !important; font-size: clamp(7px,1.9vw,9px) !important; line-height: 1.15 !important; }
+    .pk-slide-total { margin-left: 32px !important; min-height: 26px !important; padding: 2px 0 4px 2px !important; font-size: clamp(18px,5vw,24px) !important; }
+    .pk-slide-total span { font-size: 7px !important; }
+    .pk-slide-detail {
+        min-height: 29px !important;
+        padding: 6px 5px 4px !important;
+        gap: 3px !important;
+        flex-wrap: nowrap !important;
+    }
+    .pk-slide-detail div { gap: 3px !important; padding: 2px 2px !important; }
+    .pk-slide-detail div::before { font-size: 10px !important; }
+    .pk-slide-detail span { font-size: 5.5px !important; }
+    .pk-slide-detail strong { font-size: 8px !important; }
+    .pk-slide:hover { transform: translateZ(0) !important; filter: none !important; }
+    .table-section { min-height: 360px !important; overflow: visible !important; }
+    .table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 260px !important;
+        min-height: 220px !important;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        border-radius: 9px !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x pan-y !important;
+    }
+    #klienTable { width: 1120px !important; min-width: 1120px !important; table-layout: fixed !important; }
+    #klienTable thead,#klienTable tbody,#klienTable thead tr,#klienTable tbody tr { width: 1120px !important; }
+    #klienTable th { height: auto !important; min-height: 35px !important; padding: 7px 5px !important; font-size: 9px !important; line-height: 1.2 !important; white-space: normal !important; }
+    #klienTable td { padding: 6px 5px !important; font-size: 9px !important; }
+    .table-pagination,.table-footer { flex-wrap: wrap !important; }
+}
+
+@media (max-width:380px) {
+    .pk-section { grid-template-columns: minmax(0,.9fr) minmax(0,1.25fr) !important; }
+    .case-filter-panel { padding: 7px 5px !important; }
+    .case-select-wrapper label { font-size: 8px !important; }
+    .pk-slide { padding: 7px 5px 6px !important; }
+    .pk-slide-name { font-size: 6.5px !important; }
+    .pk-slide-detail { padding-left: 2px !important; padding-right: 2px !important; }
+    .pk-slide-detail span { font-size: 5px !important; }
+}
+
+@media (hover:none), (pointer:coarse) {
+    .pk-slide,
+    .pk-slide:hover {
+        transform: translateZ(0) !important;
+        filter: none !important;
+        transition: none !important;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .pk-slide,.pk-slide:hover { animation: none !important; transition: none !important; }
+}
+/* END VERSION 6.4 */
+
+
+
+/* ==========================================================
+   VERSION 6.5 — LAYOUT REPAIR
+   FIX FILTER CARD CLIPPING / PK HEIGHT / TABLE WIDTH
+   Keep all original v6.3 + v6.4 styles and selectors.
+========================================================== */
+
+/* The parent row must provide enough real height for both panels. */
+.pk-section {
+    align-items: stretch !important;
+    min-height: 238px !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Filter panel: stable two-column lower row, no clipped content. */
+.case-filter-panel {
+    position: relative !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 238px !important;
+    grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr) !important;
+    grid-template-rows: auto minmax(132px,1fr) !important;
+    align-content: stretch !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+}
+.case-select-wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+    min-height: 58px !important;
+    box-sizing: border-box !important;
+}
+.case-total-card {
+    position: relative !important;
+    z-index: 1 !important;
+    align-self: stretch !important;
+    min-height: 132px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+.case-subtotal-grid {
+    position: relative !important;
+    z-index: 1 !important;
+    align-self: stretch !important;
+    min-height: 132px !important;
+    height: auto !important;
+    grid-template-rows: repeat(2,minmax(0,1fr)) !important;
+}
+.case-subtotal-card {
+    min-height: 0 !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* PK panel height matches the taller filter; cards keep their own space. */
+.pk-slideshow {
+    min-height: 238px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+}
+.pk-slide-container {
+    min-height: 218px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+.pk-slide {
+    min-height: 190px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Table: fill the available desktop width, scroll only when viewport is narrow. */
+.table-section {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+.table-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+#klienTable {
+    width: 100% !important;
+    min-width: 1120px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+}
+#klienTable thead,
+#klienTable tbody,
+#klienTable thead tr,
+#klienTable tbody tr {
+    width: auto !important;
+}
+
+/* Tablet: stack filter above PK instead of squeezing both into narrow columns. */
+@media (max-width:1000px) {
+    .pk-section {
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: auto auto !important;
+        min-height: 0 !important;
+        gap: 12px !important;
+    }
+    .case-filter-panel {
+        min-height: 220px !important;
+        grid-template-rows: auto minmax(125px,1fr) !important;
+    }
+    .case-total-card,
+    .case-subtotal-grid { min-height: 125px !important; }
+    .pk-slideshow { min-height: 225px !important; }
+    .pk-slide-container { min-height: 210px !important; }
+    .pk-slide { min-height: 175px !important; }
+}
+
+/* Mobile: full-width taller filter, then PK cards in a clean 2 x 2 grid. */
+@media (max-width:600px) {
+    .pk-section {
+        display: grid !important;
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: auto auto !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        min-height: 0 !important;
+    }
+    .case-filter-panel {
+        width: 100% !important;
+        min-height: 258px !important;
+        padding: 10px !important;
+        grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr) !important;
+        grid-template-rows: auto minmax(150px,1fr) !important;
+        gap: 9px !important;
+        border-radius: 16px !important;
+    }
+    .case-select-wrapper {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+        min-height: 54px !important;
+        grid-template-columns: 29px max-content minmax(0,1fr) !important;
+        grid-template-rows: minmax(40px,auto) !important;
+        align-items: center !important;
+        gap: 0 7px !important;
+        padding: 5px 6px !important;
+    }
+    .case-select-wrapper::before {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: 27px !important;
+        height: 27px !important;
+        font-size: 16px !important;
+    }
+    .case-select-wrapper label {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        font-size: clamp(9px,2.8vw,11px) !important;
+        white-space: nowrap !important;
+    }
+    .case-select {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 37px !important;
+        padding: 0 5px !important;
+        font-size: clamp(8px,2.4vw,10px) !important;
+    }
+    .case-total-card {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        min-height: 150px !important;
+        padding: 10px 5px !important;
+        border-radius: 13px !important;
+    }
+    .case-total-card > span { font-size: clamp(9px,2.6vw,11px) !important; }
+    .case-total-card h2 { font-size: clamp(30px,9vw,43px) !important; }
+    .case-total-card small { font-size: 7px !important; }
+    .case-subtotal-grid {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        min-height: 150px !important;
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: repeat(2,minmax(0,1fr)) !important;
+        gap: 8px !important;
+    }
+    .case-subtotal-card {
+        min-height: 0 !important;
+        padding: 8px 9px !important;
+        border-radius: 11px !important;
+        gap: 5px !important;
+    }
+    .case-subtotal-label { font-size: clamp(8px,2.5vw,10px) !important; }
+    .case-subtotal-card h3 { font-size: clamp(23px,6.5vw,31px) !important; }
+    .pk-slideshow {
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 2px 0 7px !important;
+    }
+    .pk-slide-container {
+        width: 100% !important;
+        min-height: 290px !important;
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        grid-template-rows: repeat(2,minmax(138px,1fr)) !important;
+        gap: 8px !important;
+        padding: 4px 3px 9px !important;
+    }
+    .pk-slide {
+        min-width: 0 !important;
+        min-height: 138px !important;
+        padding: 10px 8px 9px !important;
+    }
+    .table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 280px !important;
+        min-height: 220px !important;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x pan-y !important;
+    }
+    #klienTable {
+        width: 1120px !important;
+        min-width: 1120px !important;
+        max-width: none !important;
+    }
+    #klienTable thead,
+    #klienTable tbody,
+    #klienTable thead tr,
+    #klienTable tbody tr { width: auto !important; }
+}
+
+@media (max-width:380px) {
+    .case-filter-panel {
+        min-height: 250px !important;
+        padding: 8px !important;
+        grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr) !important;
+    }
+    .case-select-wrapper { gap: 0 4px !important; }
+    .case-select-wrapper label { font-size: 8px !important; }
+    .case-select { font-size: 8px !important; }
+}
+/* END VERSION 6.5 LAYOUT REPAIR */
+
+
+
+/* ==========================================================
+   VERSION 6.6 — TOOLBAR + TABLE COLUMN ALIGNMENT REPAIR
+   - Keep search toolbar below PK panels with real grid spacing
+   - Make table header and body rows use identical full width
+   - Preserve horizontal scrolling on narrow screens
+========================================================== */
+
+/* Recalculate the main dashboard rows from their real content height.
+   The PK row must never overflow into the table toolbar row. */
+#dashboardKlienRoot.dashboard-klien {
+    display: grid !important;
+    grid-template-rows:
+        auto
+        auto
+        minmax(238px, auto)
+        minmax(260px, 1fr) !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    row-gap: 10px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    isolation: isolate !important;
+}
+
+/* Keep the PK region in its own grid layer and prevent visual overlap. */
+#pkSection.pk-section,
+.pk-section {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+}
+
+/* Search controls must start after the PK section, never float over it. */
+#klienTableSection.table-section,
+.table-section {
+    position: relative !important;
+    z-index: 2 !important;
+    isolation: isolate !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    min-height: 260px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-top: 2px !important;
+    overflow: hidden !important;
+}
+.table-search-container {
+    position: relative !important;
+    z-index: 3 !important;
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    align-items: stretch !important;
+}
+.table-search-box,
+.input-klien-btn {
+    position: relative !important;
+    z-index: 1 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+.table-search-result {
+    position: relative !important;
+    z-index: 1 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* The table, header row and every body row share exactly one width.
+   Do not set thead/tbody/tr to auto: that causes shrink-to-fit misalignment. */
+.table-wrapper {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    contain: inline-size !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+#klienTable {
+    display: table !important;
+    width: 100% !important;
+    min-width: 1120px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+#klienTable thead,
+#klienTable tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+}
+#klienTable thead tr,
+#klienTable tbody tr {
+    display: table !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+    box-sizing: border-box !important;
+}
+#klienTable th,
+#klienTable td {
+    box-sizing: border-box !important;
+}
+
+/* Reassert the same column proportions on header and body cells. */
+#klienTable th:nth-child(1), #klienTable td:nth-child(1) { width: 5% !important; }
+#klienTable th:nth-child(2), #klienTable td:nth-child(2) { width: 12% !important; }
+#klienTable th:nth-child(3), #klienTable td:nth-child(3) { width: 17% !important; }
+#klienTable th:nth-child(4), #klienTable td:nth-child(4) { width: 13% !important; }
+#klienTable th:nth-child(5), #klienTable td:nth-child(5) { width: 14% !important; }
+#klienTable th:nth-child(6), #klienTable td:nth-child(6) { width: 14% !important; }
+#klienTable th:nth-child(7), #klienTable td:nth-child(7) { width: 15% !important; }
+#klienTable th:nth-child(8), #klienTable td:nth-child(8) { width: 10% !important; }
+
+/* Tablet: the filter and PK cards are stacked; the table follows below. */
+@media (max-width:1000px) {
+    #dashboardKlienRoot.dashboard-klien {
+        grid-template-rows: auto auto auto minmax(320px, auto) !important;
+        row-gap: 10px !important;
+        overflow-y: auto !important;
+    }
+    .pk-section { margin-bottom: 0 !important; }
+    .table-section { min-height: 320px !important; }
+    .table-search-container {
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(112px,.36fr) !important;
+        gap: 7px !important;
+    }
+}
+
+/* Small phones: stack search fields and input action to avoid cramped controls. */
+@media (max-width:600px) {
+    #dashboardKlienRoot.dashboard-klien {
+        grid-template-rows: auto auto auto minmax(360px, auto) !important;
+        row-gap: 10px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+    .table-section {
+        min-height: 360px !important;
+        grid-template-rows: auto auto minmax(220px,1fr) auto !important;
+        gap: 7px !important;
+        overflow: visible !important;
+    }
+    .table-search-container {
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-auto-rows: 36px !important;
+        gap: 6px !important;
+        min-height: 0 !important;
+    }
+    .table-search-box,
+    .input-klien-btn {
+        width: 100% !important;
+        min-height: 36px !important;
+        height: 36px !important;
+    }
+    .table-search-result { min-height: 30px !important; }
+    .table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 280px !important;
+        min-height: 220px !important;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+    }
+    #klienTable { width: 1120px !important; min-width: 1120px !important; }
+    #klienTable thead,
+    #klienTable tbody { width: 1120px !important; min-width: 1120px !important; }
+    #klienTable thead tr,
+    #klienTable tbody tr { width: 1120px !important; min-width: 1120px !important; }
+}
