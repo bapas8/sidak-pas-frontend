@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/login.css?v=1.0">
 
   <!-- STYLE DASHBOARD (bisa aktifkan nanti saat file dashboard.css sudah diisi) -->
-  <!-- <link rel="stylesheet" href="css/dashboard.css?v=1.0"> -->
+  <link rel="stylesheet" href="css/dashboard.css?v=1.0">
 </head>
 
 <body>
@@ -120,20 +120,20 @@
     }
 
     (async function initApp() {
-      try {
-        // Muat HTML Login terlebih dahulu
-        await loadView("loginViewMount", "views/login.html?v=1.0");
+  try {
+    // Muat HTML Login & Dashboard secara bersamaan
+    await Promise.all([
+      loadView("loginViewMount", "views/login.html?v=1.0"),
+      loadView("dashboardViewMount", "views/dashboard.html?v=1.0")
+    ]);
 
-        // Setelah HTML Login terpasang, jalankan js/login.js
-        await loadScript("js/login.js?v=1.0");
-
-        // Nanti saat masuk tahap Dashboard, tinggal buka komentar 2 baris ini:
-        // await loadView("dashboardViewMount", "views/dashboard.html?v=1.0");
-        // await loadScript("js/dashboard.js?v=1.0");
-      } catch (err) {
-        console.error("Gagal inisialisasi aplikasi:", err);
-      }
-    })();
+    // Setelah HTML terpasang, jalankan script-nya
+    await loadScript("js/dashboard.js?v=1.0");
+    await loadScript("js/login.js?v=1.0");
+  } catch (err) {
+    console.error("Gagal inisialisasi aplikasi:", err);
+  }
+})();
   </script>
 
 </body>
