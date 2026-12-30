@@ -1821,6 +1821,23 @@
     startPKSlideshow();
   }
 
+  /* ========================================================
+20. LIVE SUMMARY REFRESH — AUTO UPDATE CARDS
+  ======================================================== */
+
+  function startDashboardLiveRefresh() {
+    if (dashboardLiveRefreshTimer) {
+      clearInterval(dashboardLiveRefreshTimer);
+    }
+
+    refreshDashboardLiveSummary();
+
+    dashboardLiveRefreshTimer = setInterval(
+      refreshDashboardLiveSummary,
+      DASHBOARD_LIVE_REFRESH_INTERVAL
+    );
+  }
+  
   async function refreshDashboardLiveSummary() {
     if (
       liveSummaryInFlight ||
@@ -1965,4 +1982,3 @@
   initializePKNavigation();
 
 })();
-
