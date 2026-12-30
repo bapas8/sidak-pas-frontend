@@ -1,1 +1,201 @@
 
+<!-- ==========================================================
+ MONITORING PEMBIMBINGAN KLIEN PEMASYARAKATAN
+ BALAI PEMASYARAKATAN KELAS I TANJUNGPINANG
+ DASHBOARD KLIEN — VERSION 4.4
+ FOUR-SHEET DATA INTEGRATION • FOUR PK CARDS PER SLIDE
+========================================================== -->
+<div class="dashboard-klien" id="dashboardKlienRoot">
+
+    <!-- 1. HEADER DASHBOARD + FEEDBACK BUTTON -->
+    <div class="dashboard-header-wrapper">
+        <div class="dashboard-feedback-area">
+            <button type="button" class="feedback-launch-btn"
+                    onclick="openFeedbackModal()"
+                    title="Pengajuan permohonan paspor klien">
+                <span class="material-icons">flight_takeoff</span>
+                <span>FEEDBACK</span>
+            </button>
+        </div>
+
+        <header class="header" id="klienHeader">
+            <img src="https://lh3.googleusercontent.com/d/1OGXkUmS_47XcotlrBv0m2VygKzO2tSet"
+                 class="logo" alt="Logo Balai Pemasyarakatan">
+            <div class="header-text">
+                <h1>SISTEM INFORMASI DATA KLIEN PEMASYARAKATAN</h1>
+                <h2>BALAI PEMASYARAKATAN KEPULAUAN RIAU</h2>
+            </div>
+            <img src="https://lh3.googleusercontent.com/d/1cXDJ2hYlwwFyiJLFdsXr8-bqb5nL7VwZ"
+                 class="logo" alt="Logo Kementerian">
+        </header>
+    </div>
+
+    <!-- 2. TOP DASHBOARD — CLOCK & SUMMARY -->
+    <section class="top-dashboard" id="klienTopDashboard">
+        <div class="left-panel">
+            <div class="clock-box">
+                <div id="digitalClock">00:00:00</div>
+                <div id="digitalDate">Memuat tanggal...</div>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stats-top">
+                <div class="card mini stat-total">
+                    <h3 id="totalAktif">0</h3>
+                    <p>JUMLAH KLIEN AKTIF</p>
+                </div>
+                <div class="card mini stat-dewasa">
+                    <h3 id="totalDewasa">0</h3>
+                    <p>KLIEN DEWASA</p>
+                </div>
+                <div class="card mini stat-anak">
+                    <h3 id="totalAnak">0</h3>
+                    <p>KLIEN ANAK</p>
+                </div>
+                <div class="card mini stat-wajib-hari">
+                    <h3 id="wajibLaporHariIni">0</h3>
+                    <p>WAJIB LAPOR HARI INI</p>
+                </div>
+                <div class="card mini stat-wajib-bulan">
+                    <h3 id="wajibLaporBulanIni">0</h3>
+                    <p>WAJIB LAPOR BULAN INI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CASE FILTER & PK SLIDESHOW -->
+    <section class="pk-section" id="pkSection">
+        <div class="case-filter-panel" id="caseFilterPanel">
+            <div class="case-filter-header">
+                <div class="case-filter-icon">◈</div>
+                <div class="case-filter-heading">
+                    <h3>FILTER PERKARA</h3>
+                    <p>STATISTIK BERDASARKAN PERKARA</p>
+                </div>
+            </div>
+
+            <div class="case-select-wrapper">
+                <label for="filterPerkara">PILIH PERKARA</label>
+                <select id="filterPerkara" class="case-select">
+                    <option value="">SEMUA PERKARA</option>
+                </select>
+            </div>
+
+            <div class="case-total-card" id="caseTotalCard">
+                <span>TOTAL KLIEN</span>
+                <h2 id="caseTotal">0</h2>
+                <small id="caseSelectedName">SEMUA PERKARA</small>
+            </div>
+
+            <div class="case-subtotal-grid">
+                <div class="case-subtotal-card case-adult">
+                    <div class="case-subtotal-label">KLIEN DEWASA</div>
+                    <h3 id="caseTotalDewasa">0</h3>
+                </div>
+                <div class="case-subtotal-card case-child">
+                    <div class="case-subtotal-label">KLIEN ANAK</div>
+                    <h3 id="caseTotalAnak">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="pk-slideshow" id="pkSlideshow">
+            <div class="pk-slide-container" id="pkSlideContainer">
+                <div class="pk-empty">
+                    <span>◈</span>
+                    <h3>MEMUAT DATA PEMBIMBING</h3>
+                    <p>Data pembimbing kemasyarakatan sedang disiapkan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TABLE DATA KLIEN -->
+    <section class="table-section" id="klienTableSection"
+             data-pause-on-search="true">
+        <div class="table-search-container" id="tableSearchContainer">
+            <div class="table-search-box search-pk" id="searchPKContainer">
+                <span class="search-icon">⌕</span>
+                <input type="search" id="searchNamaPK"
+                       placeholder="CARI BERDASARKAN NAMA PK..."
+                       autocomplete="off" aria-label="Cari berdasarkan nama PK">
+                <button type="button" id="clearSearchPK" class="search-clear"
+                        title="Hapus pencarian PK" aria-label="Hapus pencarian PK">×</button>
+            </div>
+
+            <div class="table-search-box search-klien" id="searchKlienContainer">
+                <span class="search-icon">⌕</span>
+                <input type="search" id="searchNamaKlien"
+                       placeholder="CARI BERDASARKAN NAMA KLIEN..."
+                       autocomplete="off" aria-label="Cari berdasarkan nama klien">
+                <button type="button" id="clearSearchKlien" class="search-clear"
+                        title="Hapus pencarian klien" aria-label="Hapus pencarian klien">×</button>
+            </div>
+
+            <button type="button" id="btnInputKlien" class="input-klien-btn"
+                    data-action="input-klien" title="Tambah atau input data klien">
+                <span class="input-klien-icon">＋</span>
+                <span class="input-klien-text">INPUT KLIEN</span>
+            </button>
+        </div>
+
+        <div class="table-search-result" id="tableSearchResult" aria-live="polite">
+            <div class="table-search-result-left">
+                <span class="table-result-icon">◈</span>
+                <span id="tableSearchResultText">SELURUH DATA KLIEN AKTIF</span>
+            </div>
+            <div class="table-search-result-count">
+                <span>JUMLAH KLIEN</span>
+                <strong id="tableSearchResultTotal">0</strong>
+            </div>
+        </div>
+
+        <div class="table-wrapper" id="klienTableWrapper">
+            <table id="klienTable">
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>NO. REGISTER</th>
+                        <th>NAMA KLIEN</th>
+                        <th>PERKARA</th>
+                        <th>TGL MULAI PEMBIMBINGAN</th>
+                        <th>TGL AKHIR PEMBIMBINGAN</th>
+                        <th>NAMA PK</th>
+                        <th>ASAL UPT</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="8" class="table-loading">MEMUAT DATA KLIEN...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-pagination" id="tablePagination">
+            <div class="pagination-info">
+                <span id="paginationInfo">MENAMPILKAN 0–0 DARI 0 KLIEN</span>
+            </div>
+            <div class="pagination-controls">
+                <button type="button" id="paginationPrev" class="pagination-btn"
+                        aria-label="Halaman sebelumnya" title="Halaman sebelumnya">‹</button>
+                <button type="button" id="paginationNext" class="pagination-btn"
+                        aria-label="Halaman berikutnya" title="Halaman berikutnya">›</button>
+            </div>
+        </div>
+
+        <div class="table-footer">
+            <div id="tableInfo">Menampilkan 0 klien aktif</div>
+            <div class="table-total">TOTAL DATA: <strong id="tableTotal">0</strong></div>
+        </div>
+    </section>
+
+    <!-- 5. DASHBOARD FOOTER -->
+    <footer class="dashboard-footer" id="dashboardFooter">
+        <span>SISTEM INFORMASI DATA KLIEN PEMASYARAKATAN</span>
+        <span>BALAI PEMASYARAKATAN KELAS I TANJUNGPINANG</span>
+    </footer>
+</div>
+
